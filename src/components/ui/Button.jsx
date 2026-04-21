@@ -1,9 +1,13 @@
-import React from 'react'
+import React from "react";
 
-const Button = ({children, onClick}) => {
+// компонент кнопки, которая принимает текст (children) и действие (onClick)
+const Button = ({ children, onClick }) => {
   return (
-    <button onClick={onClick}>{children}</button>
-  )
-}
+    // когда нажимаем на кнопку, срабатывает функция, которую нам передали сверху
+    <button onClick={onClick}>
+      {children}
+    </button>
+  );
+};
 
-export default Button
+export default Button;

@@ -1,67 +1,74 @@
-import React, {useState} from 'react'
-import './ExpenseForm.css'
-import Button from '../ui/Button'
+import React, { useState } from "react";
+import styles from "./ExpenseForm.module.css";
+import Button from "../ui/Button";
 
-const ExpenseForm = ({onGet}) => {
+//импортируем реакт хук стили и кнопку
 
-    const [userInputs, setUserInputs] = useState({
-        title: '',
-        price: '',
-        date: ''
-    })
+const ExpenseForm = ({ onGet }) => {
+  // создаем один общий объект состояния для всех трех инпутов
+  const [userInputs, setUserInputs] = useState({
+    title: "",
+    price: "",
+    date: "",
+  });
 
-const InputChangeHandler = (e) => {
-    if (e.target.name === 'title') {
-        setUserInputs({
-            ...userInputs,
-            title: e.target.value
-        })
-    }else if (e.target.name === 'price'){
-         setUserInputs({
-            ...userInputs,
-            price: e.target.value
-        })
-    }else if (e.target.name === 'date') {
-          setUserInputs({
-            ...userInputs,
-            date: e.target.value
-        })
+  // общая функция, которая следит за тем, что мы печатаем в инпутах
+  const InputChangeHandler = (e) => {
+    // проверяем имя инпута, чтобы понять, какое поле в объекте обновлять
+    if (e.target.name === "title") {
+      setUserInputs({
+        ...userInputs, // копируем старые данные, чтобы не удалить цену и дату
+        title: e.target.value, // перезаписываем только название
+      });
+    } else if (e.target.name === "price") {
+      setUserInputs({
+        ...userInputs,
+        price: e.target.value,
+      });
+    } else if (e.target.name === "date") {
+      setUserInputs({
+        ...userInputs,
+        date: e.target.value,
+      });
     }
-}
+  };
 
+  // функция, которая срабатывает при нажатии на кнопку в форме
+  const submitHandler = (e) => {
+    e.preventDefault(); // отменяем перезагрузку страницы
 
-
-const submitHandler = (e) => {
-    e.preventDefault()
+    // вызываем функцию, которую получили от родителя, и отдаем ей данные
     onGet({
-       title:userInputs.title,
-       price: userInputs.price,
-       date: new Date(userInputs.date)
-    })
-    
-}
+      title: userInputs.title,
+      price: userInputs.price,
+      date: new Date(userInputs.date), // превращаем строку с датой в настоящий объект даты
+    });
+  };
 
-    return (
-        <form onSubmit={submitHandler}>
-            <div className='new-expense__controls'>
-                <div className='new-expense__control'>
-                    <label htmlFor="">Title</label>
-                    <input name='title' type="text" onChange={InputChangeHandler} />
-                </div>
-                <div className='new-expense__control'>
-                    <label htmlFor="">Price</label>
-                    <input name='price' type="number" onChange={InputChangeHandler} />
-                </div>
-                <div className='new-expense__control'>
-                    <label htmlFor="">Date</label>
-                    <input name='date' type="date" onChange={InputChangeHandler} />
-                </div>
-                <div className='new-expense__actions'>
-                    <Button>Add Expense</Button>
-                </div>
-            </div>
-        </form>
-    )
-}
+  return (
+    // вешаем обработчик отправки на всю форму
+    <form onSubmit={submitHandler}>
+      <div className={styles["new-expense__controls"]}>
+        <div className={styles["new-expense__control"]}>
+          <label>Title</label>
+          {/* name помогает функции InputChangeHandler понять, какой это инпут */}
+          <input name="title" type="text" onChange={InputChangeHandler} />
+        </div>
+        <div className={styles["new-expense__control"]}>
+          <label>Price</label>
+          <input name="price" type="number" onChange={InputChangeHandler} />
+        </div>
+        <div className={styles["new-expense__control"]}>
+          <label>Date</label>
+          <input name="date" type="date" onChange={InputChangeHandler} />
+        </div>
+        <div className={styles["new-expense__actions"]}>
+          {/* наша кнопка просто отправляет форму */}
+          <Button>Add Expense</Button>
+        </div>
+      </div>
+    </form>
+  );
+};
 
-export default ExpenseForm
+export default ExpenseForm;

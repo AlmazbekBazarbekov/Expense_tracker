@@ -1,20 +1,22 @@
+// импортируем карточку
 import Card from "../ui/Card";
+// импортируем ExpenseItem
 import ExpenseItem from "./ExpenseItem";
-import './Expenses.css'
+// стили 
+import styles from "./Expenses.module.css";
 
 const Expenses = (props) => {
-
-    return <Card className="expenses">
-        {
-            props.expenses.map(el => {
-                return (
-                    <ExpenseItem key={el.id} expense={el} />
-                )
-            })
-        }
+  return (
+    // передаем в card туда стили через className
+    <Card className={styles["expenses"]}>
+      {/* проходимся циклом map по массиву расходов */}
+      {props.expenses.map((el) => {
+        // для каждого элемента массива создаем компонент ExpenseItem
+        // key нужен реакту для оптимизации, чтобы он не запутался в элементах
+        return <ExpenseItem key={el.id} expense={el} />;
+      })}
     </Card>
+  );
+};
 
-
-}
-
-export default Expenses
+export default Expenses;
